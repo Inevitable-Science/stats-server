@@ -94,3 +94,12 @@ Alerts and logs can be sent via Discord using the `DISCORD_WEBHOOK_URL` key.
 ---
 
 **Note**: This project is intended for backend use. All routes return JSON responses suitable for frontend dashboards or analytics tools.
+
+### Daily X follower refresh
+
+TwitterAPI.io has shut down. To opt into paid profile lookups, set
+`X_FOLLOWERS_PROVIDER=blipbird` and `BLIPBIRD_API_KEY` together and restart.
+Keep `X_API_KEY` set separately for the inbound webhook. Never put the
+profile lookup credential in that field. The daily job performs a lookup
+per distinct tracked handle. Remove the two new settings to revert to
+the original lookup configuration. Webhook delivery is outside this change.

@@ -25,7 +25,7 @@ async function fetchAndUpdateTwitterFollowers(): Promise<void> {
     for (const username of combinedArrays) {
       try {
         const followerCount = await getTwitterFollowers(username);
-        if (!followerCount) throw new Error("API Error, Could Not Fetch");
+        if (followerCount === null) throw new Error("API Error, Could Not Fetch");
 
         await FollowersModel.findOneAndUpdate(
           { username },
